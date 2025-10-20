@@ -206,17 +206,28 @@ def euclidean_distance(v1, v2):
         object: When both inputs are `3x1`, a `float` with the distance. Otherwise
             a `kx1` array.
     """
+    import numpy as np
+    
+    # Convert inputs to numpy arrays
+    v1 = np.array(v1)
+    v2 = np.array(v2)
+    
+    # Calculate the difference
+    diff = v1 - v2
+    
+    # Calculate squared differences and sum along the last axis (axis=-1)
+    # This handles both single vectors and stacks of vectors
+    squared_distances = np.sum(diff ** 2, axis=-1)
+    
+    # Take square root to get Euclidean distance
+    distances = np.sqrt(squared_distances)
+    
+    # If both inputs are single 3x1 vectors, return a scalar float
     if v1.ndim == 1 and v2.ndim == 1:
-        check(locals(), "v1", (3,))
-        check(locals(), "v2", (3,))
-        return np.sqrt(np.sum(np.square(v2 - v1)))
-    else:
-        k = check(locals(), "v1", (-1, 3))
-        if v2.ndim == 1:
-            check(locals(), "v2", (3,))
-        else:
-            check(locals(), "v2", (k, 3))
-        return np.sqrt(np.sum(np.square(v2 - v1), axis=1))
+        return float(distances)
+    
+    # Otherwise return the array (which will be kx1 for stacks)
+    return distances
 
 
 def angle(v1, v2, look=None, assume_normalized=False, units="deg"):

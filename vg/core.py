@@ -586,20 +586,24 @@ def within(points, radius, of_point, atol=1e-08, ret_indices=False):
     Returns:
         np.ndarray: A `3x1` vector taken from `points`.
     """
-    if points.ndim != 2 or points.shape[1] != 3:
-        raise ValueError("Invalid shape %s: within expects nx3" % (points.shape,))
-    if not isinstance(radius, float):
-        raise ValueError("radius should be a float")
-    if of_point.shape != (3,):
-        raise ValueError("to_point should be 3x1")
-
-    absolute_distances = magnitude(points - of_point)
-    (indices_within_radius,) = (absolute_distances < radius + atol).nonzero()
-    points_within_radius = points[indices_within_radius]
+    check(locals(), "points", (-1, 3))
+    check(locals(), "of_point", (3,))
+    
+    # Calculate distances from all points to the reference point
+    distances = euclidean_distance(points, of_point)
+    
+    # Create boolean mask for points within radius + tolerance
+    within_radius = distances <= (radius + atol)
+    
+    # Filter points using the mask
+    filtered_points = points[within_radius]
+    
     if ret_indices:
-        return points_within_radius, indices_within_radius
+        # Get indices of points within radius
+        indices = np.where(within_radius)[0]
+        return filtered_points, indices
     else:
-        return points_within_radius
+        return filtered_points
 
 
 def average(values, weights=None, ret_sum_of_weights=False):

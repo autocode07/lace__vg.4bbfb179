@@ -86,12 +86,8 @@ def project(vector, onto):
     `onto` need not be normalized.
 
     """
-    if vector.ndim == 1:
-        return scalar_projection(vector, onto=onto) * normalize(onto)
-    elif vector.ndim == 2:
-        return scalar_projection(vector, onto=onto)[:, np.newaxis] * normalize(onto)
-    else:
-        raise_dimension_error(vector)
+    """TODO: Implement this function"""
+    pass
 
 
 def scalar_projection(vector, onto):
@@ -551,12 +547,8 @@ def farthest(from_points, to_point, ret_index=False):
     Returns:
         np.ndarray: A `3x1` vector taken from `from_points`.
     """
-    if from_points.ndim != 2 or from_points.shape[1] != 3:
-        raise ValueError(
-            "Invalid shape %s: farthest expects nx3" % (from_points.shape,)
-        )
-    if to_point.shape != (3,):
-        raise ValueError("to_point should be 3x1")
+    check(locals(), "from_points", (-1, 3))
+    check(locals(), "to_point", (3,))
 
     absolute_distances = magnitude(from_points - to_point)
 

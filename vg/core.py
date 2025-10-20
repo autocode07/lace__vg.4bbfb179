@@ -122,7 +122,26 @@ def reject(vector, from_v):
     `from_v` need not be normalized.
 
     """
-    return vector - project(vector, onto=from_v)
+    # Compute the dot product of vector and from_v
+    dot_product = sum(v * f for v, f in zip(vector, from_v))
+    
+    # Compute the squared magnitude of from_v
+    from_v_squared = sum(f * f for f in from_v)
+    
+    # Avoid division by zero
+    if from_v_squared == 0:
+        return vector
+    
+    # Compute the projection scalar
+    projection_scalar = dot_product / from_v_squared
+    
+    # Compute the projection vector
+    projection = [projection_scalar * f for f in from_v]
+    
+    # Compute the rejection (vector - projection)
+    rejection = [v - p for v, p in zip(vector, projection)]
+    
+    return rejection
 
 
 def reject_axis(vector, axis, squash=False):

@@ -86,12 +86,8 @@ def project(vector, onto):
     `onto` need not be normalized.
 
     """
-    if vector.ndim == 1:
-        return scalar_projection(vector, onto=onto) * normalize(onto)
-    elif vector.ndim == 2:
-        return scalar_projection(vector, onto=onto)[:, np.newaxis] * normalize(onto)
-    else:
-        raise_dimension_error(vector)
+    """TODO: Implement this function"""
+    pass
 
 
 def scalar_projection(vector, onto):
@@ -449,7 +445,7 @@ def almost_equal(v1, v2, atol=1e-08):
         - https://docs.scipy.org/doc/numpy/reference/generated/numpy.allclose.html
 
     """
-    return np.allclose(v1, v2, rtol=0, atol=atol)
+    return abs(v1 - v2) <= atol
 
 
 def principal_components(coords):
